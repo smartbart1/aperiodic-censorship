@@ -1,0 +1,5 @@
+name = "aperiodic-censorship"
+defaultTargets = ["AperiodicCensorship"]
+
+[[lean_lib]]
+name = "AperiodicCensorship"

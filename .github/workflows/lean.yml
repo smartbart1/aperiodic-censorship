@@ -1,0 +1,17 @@
+name: Lean
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Kernel output
+        run: lake env lean AperiodicCensorship.lean
+      - name: No unproved goals
+        run: |
+          if grep -nE '\bsorry\b|\badmit\b' AperiodicCensorship.lean; then exit 1; fi
+          echo "0 unproved goals"
